@@ -22,5 +22,9 @@ hermes-mesh = "hermes_mesh.cli:main"
 hermes-voice = "hermes_mesh.voice_cli:main"
 hermes-web = "hermes_mesh.api:main"
 
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/hermes_mesh"]
