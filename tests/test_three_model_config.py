@@ -2,7 +2,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-from hermes_mesh.config import MeshConfig
+from annealmesh.config import MeshConfig
 
 
 BASE_ENV = {
