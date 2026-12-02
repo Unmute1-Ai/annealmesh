@@ -6,3 +6,6 @@ __pycache__/
 dist/
 build/
 *.egg-info/
+hosted.db
+hosted.db-wal
+hosted.db-shm
