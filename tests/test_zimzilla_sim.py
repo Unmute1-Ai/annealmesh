@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from hermes_mesh.zimzilla_sim import crystal_lane, fusion_lane, merge_findings, report
+from annealmesh.zimzilla_sim import crystal_lane, fusion_lane, merge_findings, report
 
 
 class ZimZillaSimulatorTests(unittest.TestCase):

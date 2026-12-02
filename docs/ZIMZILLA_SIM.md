@@ -12,8 +12,8 @@ It uses Python's standard library only and makes no model calls. Findings are an
 From the repository root after installing the package:
 
 ```bash
-python -m hermes_mesh.zimzilla_sim
-python -m hermes_mesh.zimzilla_sim --seed 1859 --output zimzilla-report.json
+python -m annealmesh.zimzilla_sim
+python -m annealmesh.zimzilla_sim --seed 1859 --output zimzilla-report.json
 ```
 
 Run the regression tests from the repository root:

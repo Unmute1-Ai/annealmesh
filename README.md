@@ -25,7 +25,7 @@ Requires Python 3.11+ and configured model endpoints.
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e .
+python -m pip install -e ".[web,voice,dev]"
 cp .env.example .env
 ```
 
@@ -52,11 +52,11 @@ The paired U1 Voice vs. ELAV8 Voice protocol and 24-case test set are in [benchm
 
 | Interface | Command |
 | --- | --- |
-| Web application | `hermes-web` |
-| Text CLI | `hermes-mesh "Compare two approaches to accessible onboarding"` |
-| Speech CLI | `hermes-voice ./question.wav -o ./answer.wav` |
+| Web application | `annealmesh-web` |
+| Text CLI | `annealmesh "Compare two approaches to accessible onboarding"` |
+| Speech CLI | `annealmesh-voice ./question.wav -o ./answer.wav` |
 
-The installed command names retain the `hermes-` prefix for compatibility. Speech requires its configured providers as well as model endpoints.
+The previous `hermes-web`, `hermes-mesh`, and `hermes-voice` command names remain installed as aliases. Speech requires its configured providers as well as model endpoints.
 
 ## Development
 
@@ -64,13 +64,13 @@ The installed command names retain the `hermes-` prefix for compatibility. Speec
 python -m compileall -q src
 ```
 
-The project does not currently declare a `dev` dependency extra. Installation and compilation checks do not validate live provider behavior or response quality.
+The `dev` extra installs pytest for the test suite. Installation and compilation checks do not validate live provider behavior or response quality.
 
 ## Repository map
 
-- [src/hermes_mesh/mesh.py](src/hermes_mesh/mesh.py) — candidate generation, temperature schedule, ranking, and synthesis.
-- [src/hermes_mesh/config.py](src/hermes_mesh/config.py) — runtime configuration.
-- [src/hermes_mesh/api.py](src/hermes_mesh/api.py) — web service.
+- [src/annealmesh/mesh.py](src/annealmesh/mesh.py) — candidate generation, temperature schedule, ranking, and synthesis.
+- [src/annealmesh/config.py](src/annealmesh/config.py) — runtime configuration.
+- [src/annealmesh/api.py](src/annealmesh/api.py) — web service.
 - [docs/](docs/) — supporting documentation.
 - [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md) — deployment requirements.
 - [SECURITY.md](SECURITY.md) — security guidance.

@@ -3,28 +3,39 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "hermes-nemotron-mesh"
+name = "annealmesh"
 version = "1.0.0"
 description = "Multi-model candidate ranking with web and speech interfaces"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-  "fastapi>=0.116,<1",
   "httpx>=0.28,<1",
   "openai>=1.68,<3",
   "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+web = [
+  "fastapi>=0.116,<1",
   "python-multipart>=0.0.20,<1",
   "uvicorn[standard]>=0.35,<1",
 ]
+voice = []
+dev = [
+  "pytest>=8,<9",
+]
 
 [project.scripts]
-hermes-mesh = "hermes_mesh.cli:main"
-hermes-voice = "hermes_mesh.voice_cli:main"
-hermes-web = "hermes_mesh.api:main"
+annealmesh = "annealmesh.cli:main"
+annealmesh-voice = "annealmesh.voice_cli:main"
+annealmesh-web = "annealmesh.api:main"
+hermes-mesh = "annealmesh.cli:main"
+hermes-voice = "annealmesh.voice_cli:main"
+hermes-web = "annealmesh.api:main"
 
 [tool.pytest.ini_options]
 addopts = "-q"
 testpaths = ["tests"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/hermes_mesh"]
+packages = ["src/annealmesh", "src/hermes_mesh"]
