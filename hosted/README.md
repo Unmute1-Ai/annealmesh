@@ -14,9 +14,38 @@ uvicorn hosted.app:app --host 127.0.0.1 --port 8080
 ```
 
 `MeshConfig` is built from server-side environment only (`MeshConfig.load()`);
-request bodies carry just the task text. Stripe billing (test mode) lands in
-OD-2 PR3; until then a missing Stripe config logs a warning and changes
-nothing about metering.
+request bodies carry just the task text.
+
+## Billing (Stripe TEST MODE)
+
+Stripe integration is test-mode only: configuration validation rejects
+live-mode secret keys (`sk_live_...`) outright, and every billing surface
+labels its mode. Billing reads plan limits from the same plan table the
+metering gate uses (`hosted/plans.py`), so tiers, metering, and billing
+cannot drift.
+
+```bash
+# 1. Seed the three test-mode products/prices (Free $0, Pro $19, Team $99).
+export STRIPE_SECRET_KEY=sk_test_...
+python -m hosted.stripe_seed
+
+# 2. Map the seeded price ids and the webhook signing secret.
+export STRIPE_PRICE_ID_PRO=price_...      # from the seed output
+export STRIPE_PRICE_ID_TEAM=price_...
+export STRIPE_WEBHOOK_SECRET=whsec_...    # from the Stripe dashboard
+
+# 3. Point a Stripe test webhook at the service:
+#    POST /v1/billing/webhook
+#    events: checkout.session.completed,
+#            customer.subscription.updated, customer.subscription.deleted
+```
+
+Missing or malformed Stripe config degrades to Free-tier limits with a
+startup warning — the service never crashes on billing config. With billing
+enabled, `GET /v1/usage` reports `"billing": "test_mode"` and checkout is
+started with `POST /v1/billing/checkout` (api key, plan, success/cancel
+URLs). A webhook whose signature does not verify returns `400` and changes
+no plan.
 
 ## Endpoints
 
@@ -28,6 +57,9 @@ Responses: `401` unknown/revoked/malformed key · `402` monthly run limit
 reached (plan + reset date) · `429` concurrency cap reached (with
 `Retry-After`) · `502` upstream provider failure (still metered) · `503`
 usage-store outage (fail closed — an unmeasured run is unbilled revenue).
+
+Billing: `POST /v1/billing/checkout` (test-mode checkout session) ·
+`POST /v1/billing/webhook` (signature-verified plan changes).
 
 ## Admin: minting keys
 

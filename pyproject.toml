@@ -20,6 +20,10 @@ web = [
   "python-multipart>=0.0.20,<1",
   "uvicorn[standard]>=0.35,<1",
 ]
+# Hosted-service billing extra (Stripe TEST MODE only — see hosted/billing.py).
+billing = [
+  "stripe>=12,<13",
+]
 voice = []
 dev = [
   "pytest>=8,<9",
