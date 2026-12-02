@@ -1,0 +1,13 @@
+# Pinned runtime requirements for the hosted metering service. The hosted
+# deployment pins here so it cannot drift with the open package's ranges
+# (spec risk note). Install from the repo root:  pip install -r hosted/requirements.txt
+#
+# The core package itself (annealmesh + web extra: fastapi, uvicorn,
+# python-multipart) is installed from this checkout:
+-e .[web]
+
+fastapi==0.165.0
+starlette==1.10.0
+uvicorn[standard]==0.55.0
+pydantic==2.13.4
+httpx==0.28.1
